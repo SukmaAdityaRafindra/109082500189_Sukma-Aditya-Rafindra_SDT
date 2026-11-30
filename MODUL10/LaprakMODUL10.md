@@ -743,7 +743,7 @@ int main() {
 
 ##### Output 1
 
-![Screenshot Output Unguided 1](https://github.com/SukmaAdityaRafindra/109082500189_Sukma-Aditya-Rafindra_SDT/blob/main/MODUL8/Output/image.png)
+![Screenshot Output Unguided 1](https://github.com/SukmaAdityaRafindra/109082500189_Sukma-Aditya-Rafindra_SDT/tree/main/MODUL10/Output)
 
 
 penjelasan unguided 
@@ -752,7 +752,7 @@ Program ini membuat Binary Search Tree (BST) menggunakan linked list. Setiap nod
 ## Kesimpulan
 Kesimpulan:
 
-Queue adalah struktur data yang menerapkan prinsip First In First Out (FIFO), yaitu data yang pertama masuk akan menjadi data pertama yang keluar. Proses penambahan data (enqueue) dilakukan melalui bagian belakang (tail), sedangkan penghapusan data (dequeue) dilakukan dari bagian depan (head). Queue dapat dibuat menggunakan pointer secara dinamis maupun array secara statis. Pada implementasi array, Alternatif 3 menggunakan metode circular buffer yang lebih efisien karena indeks head dan tail dapat berputar kembali ke awal tanpa harus menggeser elemen data seperti pada Alternatif 1 dan 2.
+Berdasarkan praktikum, dapat disimpulkan bahwa Tree merupakan struktur data yang memiliki hubungan parent dan child, sedangkan BST mengatur data yang lebih kecil di kiri dan lebih besar di kanan. Operasi seperti menambah, mencari, dan menghitung node dapat menggunakan fungsi rekursif. Pada program, angka 6 yang dimasukkan dua kali hanya dihitung satu kali, sehingga menghasilkan 7 node, kedalaman 5, dan total nilai 28.
 
 
 ## Referensi
