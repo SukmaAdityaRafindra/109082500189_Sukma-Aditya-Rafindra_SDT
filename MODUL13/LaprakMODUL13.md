@@ -907,458 +907,458 @@ program Multi Linked List dapat digunakan untuk menghubungkan beberapa list anak
 
 
 ## Unguided 1
-    ### 1. mll.h
+### 1. mll.h
 
-    ```C++
-    #ifndef MLL_H_INCLUDED
-    #define MLL_H_INCLUDED
+```C++
+#ifndef MLL_H_INCLUDED
+#define MLL_H_INCLUDED
 
-    #include <iostream>
-    using namespace std;
+#include <iostream>
+using namespace std;
 
-    #define Nil NULL
+#define Nil NULL
 
-    typedef int infotypeanak;
-    typedef int infotypeinduk;
+typedef int infotypeanak;
+typedef int infotypeinduk;
 
-    typedef struct elemen_list_induk *address;
-    typedef struct elemen_list_anak *address_anak;
+typedef struct elemen_list_induk *address;
+typedef struct elemen_list_anak *address_anak;
 
-    struct elemen_list_anak {
-        infotypeanak info;
-        address_anak next;
-        address_anak prev;
-    };
+struct elemen_list_anak {
+    infotypeanak info;
+    address_anak next;
+    address_anak prev;
+};
 
-    struct listanak {
-        address_anak first;
-        address_anak last;
-    };
+struct listanak {
+    address_anak first;
+    address_anak last;
+};
 
-    struct elemen_list_induk {
-        infotypeinduk info;
-        listanak lanak;
-        address next;
-        address prev; 
-    };
+struct elemen_list_induk {
+    infotypeinduk info;
+    listanak lanak;
+    address next;
+    address prev; 
+};
 
-    struct listinduk {
-        address first;
-        address last;
-    };
+struct listinduk {
+    address first;
+    address last;
+};
 
-    bool ListEmpty(listinduk L);
-    bool ListEmptyAnak(listanak L);
+bool ListEmpty(listinduk L);
+bool ListEmptyAnak(listanak L);
 
-    void CreateList(listinduk &L);
-    void CreateListAnak(listanak &L);
+void CreateList(listinduk &L);
+void CreateListAnak(listanak &L);
 
-    address alokasi(infotypeinduk P);
-    address_anak alokasiAnak(infotypeanak P);
-    void dealokasi(address P);
-    void dealokasiAnak(address_anak P);
+address alokasi(infotypeinduk P);
+address_anak alokasiAnak(infotypeanak P);
+void dealokasi(address P);
+void dealokasiAnak(address_anak P);
 
-    address findElm(listinduk L, infotypeinduk X);
-    address_anak findElm(listanak Lanak, infotypeanak X);
-    bool fFindElm(listinduk L, address P);
-    bool fFindElmanak(listanak Lanak, address_anak P);
-    address findBefore(listinduk L, address P);
-    address_anak findBeforeAnak(listanak Lanak, infotypeinduk X, address_anak P);
+address findElm(listinduk L, infotypeinduk X);
+address_anak findElm(listanak Lanak, infotypeanak X);
+bool fFindElm(listinduk L, address P);
+bool fFindElmanak(listanak Lanak, address_anak P);
+address findBefore(listinduk L, address P);
+address_anak findBeforeAnak(listanak Lanak, infotypeinduk X, address_anak P);
 
-    void insertFirst(listinduk &L, address P);
-    void insertAfter(listinduk &L, address P, address Prec);
-    void insertLast(listinduk &L, address P);
-    void insertFirstAnak(listanak &L, address_anak P);
-    void insertAfterAnak(listanak &L, address_anak P, address_anak Prec);
-    void insertLastAnak(listanak &L, address_anak P);
+void insertFirst(listinduk &L, address P);
+void insertAfter(listinduk &L, address P, address Prec);
+void insertLast(listinduk &L, address P);
+void insertFirstAnak(listanak &L, address_anak P);
+void insertAfterAnak(listanak &L, address_anak P, address_anak Prec);
+void insertLastAnak(listanak &L, address_anak P);
 
-    void delFirst(listinduk &L, address &P);
-    void delLast(listinduk &L, address &P);
-    void delAfter(listinduk &L, address &P, address Prec);
-    void delP(listinduk &L, infotypeinduk X);
-    void delFirstAnak(listanak &L, address_anak &P);
-    void delLastAnak(listanak &L, address_anak &P);
-    void delAfterAnak(listanak &L, address_anak &P, address_anak Prec);
-    void delPAnak(listanak &L, infotypeanak X);
+void delFirst(listinduk &L, address &P);
+void delLast(listinduk &L, address &P);
+void delAfter(listinduk &L, address &P, address Prec);
+void delP(listinduk &L, infotypeinduk X);
+void delFirstAnak(listanak &L, address_anak &P);
+void delLastAnak(listanak &L, address_anak &P);
+void delAfterAnak(listanak &L, address_anak &P, address_anak Prec);
+void delPAnak(listanak &L, infotypeanak X);
 
-    void printInfo(listinduk L);
-    int nbList(listinduk L);
-    void printInfoAnak(listanak Lanak);
-    int nbListAnak(listanak Lanak);
+void printInfo(listinduk L);
+int nbList(listinduk L);
+void printInfoAnak(listanak Lanak);
+int nbListAnak(listanak Lanak);
 
-    void delAll(listinduk &L);
+void delAll(listinduk &L);
 
-    #endif
-    ```
+#endif
+```
 
 ### 2. mll.cpp
 
-    ```C++
-    #include "mll.h"
+```C++
+#include "mll.h"
 
-    bool ListEmpty(listinduk L) {
-        return (L.first == Nil && L.last == Nil);
+bool ListEmpty(listinduk L) {
+    return (L.first == Nil && L.last == Nil);
+}
+
+bool ListEmptyAnak(listanak L) {
+    return (L.first == Nil && L.last == Nil);
+}
+
+void CreateList(listinduk &L) {
+    L.first = Nil;
+    L.last = Nil;
+}
+
+void CreateListAnak(listanak &L) {
+    L.first = Nil;
+    L.last = Nil;
+}
+
+address alokasi(infotypeinduk P) {
+    address Q = new elemen_list_induk;
+    Q->info = P;
+    CreateListAnak(Q->lanak);
+    Q->next = Nil;
+    Q->prev = Nil;
+    return Q;
+}
+
+address_anak alokasiAnak(infotypeanak P) {
+    address_anak Q = new elemen_list_anak;
+    Q->info = P;
+    Q->next = Nil;
+    Q->prev = Nil;
+    return Q;
+}
+
+void dealokasi(address P) {
+    delete P;
+}
+
+void dealokasiAnak(address_anak P) {
+    delete P;
+}
+
+address findElm(listinduk L, infotypeinduk X) {
+    address P = L.first;
+    while (P != Nil) {
+        if (P->info == X) return P;
+        P = P->next;
     }
+    return Nil;
+}
 
-    bool ListEmptyAnak(listanak L) {
-        return (L.first == Nil && L.last == Nil);
+address_anak findElm(listanak Lanak, infotypeanak X) {
+    address_anak P = Lanak.first;
+    while (P != Nil) {
+        if (P->info == X) return P;
+        P = P->next;
     }
+    return Nil;
+}
 
-    void CreateList(listinduk &L) {
+bool fFindElm(listinduk L, address P) {
+    address Q = L.first;
+    while (Q != Nil) {
+        if (Q == P) return true;
+        Q = Q->next;
+    }
+    return false;
+}
+
+bool fFindElmanak(listanak Lanak, address_anak P) {
+    address_anak Q = Lanak.first;
+    while (Q != Nil) {
+        if (Q == P) return true;
+        Q = Q->next;
+    }
+    return false;
+}
+
+address findBefore(listinduk L, address P) {
+    if (L.first == P || L.first == Nil) return Nil;
+    address Q = L.first;
+    while (Q->next != Nil && Q->next != P) {
+        Q = Q->next;
+    }
+    if (Q->next == P) return Q;
+    return Nil;
+}
+
+address_anak findBeforeAnak(listanak Lanak, infotypeinduk X, address_anak P) {
+    if (Lanak.first == P || Lanak.first == Nil) return Nil;
+    address_anak Q = Lanak.first;
+    while (Q->next != Nil && Q->next != P) {
+        Q = Q->next;
+    }
+    if (Q->next == P) return Q;
+    return Nil;
+}
+
+void insertFirst(listinduk &L, address P) {
+    if (ListEmpty(L)) {
+        L.first = P;
+        L.last = P;
+    } else {
+        P->next = L.first;
+        L.first->prev = P;
+        L.first = P;
+    }
+}
+
+void insertAfter(listinduk &L, address P, address Prec) {
+    if (Prec != Nil) {
+        if (Prec == L.last) {
+            insertLast(L, P);
+        } else {
+            P->next = Prec->next;
+            P->prev = Prec;
+            Prec->next->prev = P;
+            Prec->next = P;
+        }
+    }
+}
+
+void insertLast(listinduk &L, address P) {
+    if (ListEmpty(L)) {
+        insertFirst(L, P);
+    } else {
+        L.last->next = P;
+        P->prev = L.last;
+        L.last = P;
+    }
+}
+
+void insertFirstAnak(listanak &L, address_anak P) {
+    if (ListEmptyAnak(L)) {
+        L.first = P;
+        L.last = P;
+    } else {
+        P->next = L.first;
+        L.first->prev = P;
+        L.first = P;
+    }
+}
+
+void insertAfterAnak(listanak &L, address_anak P, address_anak Prec) {
+    if (Prec != Nil) {
+        if (Prec == L.last) {
+            insertLastAnak(L, P);
+        } else {
+            P->next = Prec->next;
+            P->prev = Prec;
+            Prec->next->prev = P;
+            Prec->next = P;
+        }
+    }
+}
+
+void insertLastAnak(listanak &L, address_anak P) {
+    if (ListEmptyAnak(L)) {
+        insertFirstAnak(L, P);
+    } else {
+        L.last->next = P;
+        P->prev = L.last;
+        L.last = P;
+    }
+}
+
+void delFirst(listinduk &L, address &P) {
+    P = L.first;
+    if (L.first == L.last) {
         L.first = Nil;
         L.last = Nil;
+    } else {
+        L.first = L.first->next;
+        L.first->prev = Nil;
+        P->next = Nil;
     }
+}
 
-    void CreateListAnak(listanak &L) {
+void delLast(listinduk &L, address &P) {
+    P = L.last;
+    if (L.first == L.last) {
         L.first = Nil;
         L.last = Nil;
+    } else {
+        L.last = L.last->prev;
+        L.last->next = Nil;
+        P->prev = Nil;
     }
+}
 
-    address alokasi(infotypeinduk P) {
-        address Q = new elemen_list_induk;
-        Q->info = P;
-        CreateListAnak(Q->lanak);
-        Q->next = Nil;
-        Q->prev = Nil;
-        return Q;
-    }
-
-    address_anak alokasiAnak(infotypeanak P) {
-        address_anak Q = new elemen_list_anak;
-        Q->info = P;
-        Q->next = Nil;
-        Q->prev = Nil;
-        return Q;
-    }
-
-    void dealokasi(address P) {
-        delete P;
-    }
-
-    void dealokasiAnak(address_anak P) {
-        delete P;
-    }
-
-    address findElm(listinduk L, infotypeinduk X) {
-        address P = L.first;
-        while (P != Nil) {
-            if (P->info == X) return P;
-            P = P->next;
-        }
-        return Nil;
-    }
-
-    address_anak findElm(listanak Lanak, infotypeanak X) {
-        address_anak P = Lanak.first;
-        while (P != Nil) {
-            if (P->info == X) return P;
-            P = P->next;
-        }
-        return Nil;
-    }
-
-    bool fFindElm(listinduk L, address P) {
-        address Q = L.first;
-        while (Q != Nil) {
-            if (Q == P) return true;
-            Q = Q->next;
-        }
-        return false;
-    }
-
-    bool fFindElmanak(listanak Lanak, address_anak P) {
-        address_anak Q = Lanak.first;
-        while (Q != Nil) {
-            if (Q == P) return true;
-            Q = Q->next;
-        }
-        return false;
-    }
-
-    address findBefore(listinduk L, address P) {
-        if (L.first == P || L.first == Nil) return Nil;
-        address Q = L.first;
-        while (Q->next != Nil && Q->next != P) {
-            Q = Q->next;
-        }
-        if (Q->next == P) return Q;
-        return Nil;
-    }
-
-    address_anak findBeforeAnak(listanak Lanak, infotypeinduk X, address_anak P) {
-        if (Lanak.first == P || Lanak.first == Nil) return Nil;
-        address_anak Q = Lanak.first;
-        while (Q->next != Nil && Q->next != P) {
-            Q = Q->next;
-        }
-        if (Q->next == P) return Q;
-        return Nil;
-    }
-
-    void insertFirst(listinduk &L, address P) {
-        if (ListEmpty(L)) {
-            L.first = P;
-            L.last = P;
+void delAfter(listinduk &L, address &P, address Prec) {
+    if (Prec != Nil && Prec->next != Nil) {
+        P = Prec->next;
+        if (P == L.last) {
+            delLast(L, P);
         } else {
-            P->next = L.first;
-            L.first->prev = P;
-            L.first = P;
-        }
-    }
-
-    void insertAfter(listinduk &L, address P, address Prec) {
-        if (Prec != Nil) {
-            if (Prec == L.last) {
-                insertLast(L, P);
-            } else {
-                P->next = Prec->next;
-                P->prev = Prec;
-                Prec->next->prev = P;
-                Prec->next = P;
-            }
-        }
-    }
-
-    void insertLast(listinduk &L, address P) {
-        if (ListEmpty(L)) {
-            insertFirst(L, P);
-        } else {
-            L.last->next = P;
-            P->prev = L.last;
-            L.last = P;
-        }
-    }
-
-    void insertFirstAnak(listanak &L, address_anak P) {
-        if (ListEmptyAnak(L)) {
-            L.first = P;
-            L.last = P;
-        } else {
-            P->next = L.first;
-            L.first->prev = P;
-            L.first = P;
-        }
-    }
-
-    void insertAfterAnak(listanak &L, address_anak P, address_anak Prec) {
-        if (Prec != Nil) {
-            if (Prec == L.last) {
-                insertLastAnak(L, P);
-            } else {
-                P->next = Prec->next;
-                P->prev = Prec;
-                Prec->next->prev = P;
-                Prec->next = P;
-            }
-        }
-    }
-
-    void insertLastAnak(listanak &L, address_anak P) {
-        if (ListEmptyAnak(L)) {
-            insertFirstAnak(L, P);
-        } else {
-            L.last->next = P;
-            P->prev = L.last;
-            L.last = P;
-        }
-    }
-
-    void delFirst(listinduk &L, address &P) {
-        P = L.first;
-        if (L.first == L.last) {
-            L.first = Nil;
-            L.last = Nil;
-        } else {
-            L.first = L.first->next;
-            L.first->prev = Nil;
+            Prec->next = P->next;
+            P->next->prev = Prec;
             P->next = Nil;
-        }
-    }
-
-    void delLast(listinduk &L, address &P) {
-        P = L.last;
-        if (L.first == L.last) {
-            L.first = Nil;
-            L.last = Nil;
-        } else {
-            L.last = L.last->prev;
-            L.last->next = Nil;
             P->prev = Nil;
         }
     }
+}
 
-    void delAfter(listinduk &L, address &P, address Prec) {
-        if (Prec != Nil && Prec->next != Nil) {
-            P = Prec->next;
-            if (P == L.last) {
-                delLast(L, P);
-            } else {
-                Prec->next = P->next;
-                P->next->prev = Prec;
-                P->next = Nil;
-                P->prev = Nil;
-            }
+void delP(listinduk &L, infotypeinduk X) {
+    address P = findElm(L, X);
+    if (P != Nil) {
+        while (!ListEmptyAnak(P->lanak)) {
+            address_anak tempAnak;
+            delFirstAnak(P->lanak, tempAnak);
+            dealokasiAnak(tempAnak);
         }
-    }
-
-    void delP(listinduk &L, infotypeinduk X) {
-        address P = findElm(L, X);
-        if (P != Nil) {
-            while (!ListEmptyAnak(P->lanak)) {
-                address_anak tempAnak;
-                delFirstAnak(P->lanak, tempAnak);
-                dealokasiAnak(tempAnak);
-            }
-            if (P == L.first) {
-                delFirst(L, P);
-            } else if (P == L.last) {
-                delLast(L, P);
-            } else {
-                address Prec = findBefore(L, P);
-                delAfter(L, P, Prec);
-            }
-            dealokasi(P);
-        }
-    }
-
-    void delFirstAnak(listanak &L, address_anak &P) {
-        P = L.first;
-        if (L.first == L.last) {
-            L.first = Nil;
-            L.last = Nil;
-        } else {
-            L.first = L.first->next;
-            L.first->prev = Nil;
-            P->next = Nil;
-        }
-    }
-
-    void delLastAnak(listanak &L, address_anak &P) {
-        P = L.last;
-        if (L.first == L.last) {
-            L.first = Nil;
-            L.last = Nil;
-        } else {
-            L.last = L.last->prev;
-            L.last->next = Nil;
-            P->prev = Nil;
-        }
-    }
-
-    void delAfterAnak(listanak &L, address_anak &P, address_anak Prec) {
-        if (Prec != Nil && Prec->next != Nil) {
-            P = Prec->next;
-            if (P == L.last) {
-                delLastAnak(L, P);
-            } else {
-                Prec->next = P->next;
-                P->next->prev = Prec;
-                P->next = Nil;
-                P->prev = Nil;
-            }
-        }
-    }
-
-    void delPAnak(listanak &L, infotypeanak X) {
-        address_anak P = findElm(L, X);
-        if (P != Nil) {
-            if (P == L.first) {
-                delFirstAnak(L, P);
-            } else if (P == L.last) {
-                delLastAnak(L, P);
-            } else {
-                address_anak Prec = findBeforeAnak(L, X, P);
-                delAfterAnak(L, P, Prec);
-            }
-            dealokasiAnak(P);
-        }
-    }
-
-    void printInfo(listinduk L) {
-        address P = L.first;
-        while (P != Nil) {
-            cout << "Info Induk (Pegawai): " << P->info << endl;
-            printInfoAnak(P->lanak);
-            P = P->next;
-        }
-    }
-
-    int nbList(listinduk L) {
-        int count = 0;
-        address P = L.first;
-        while (P != Nil) {
-            count++;
-            P = P->next;
-        }
-        return count;
-    }
-
-    void printInfoAnak(listanak Lanak) {
-        address_anak P = Lanak.first;
-        while (P != Nil) {
-            cout << "   -> Info Anak: " << P->info << endl;
-            P = P->next;
-        }
-    }
-
-    int nbListAnak(listanak Lanak) {
-        int count = 0;
-        address_anak P = Lanak.first;
-        while (P != Nil) {
-            count++;
-            P = P->next;
-        }
-        return count;
-    }
-
-    void delAll(listinduk &L) {
-        address P;
-        while (!ListEmpty(L)) {
+        if (P == L.first) {
             delFirst(L, P);
-            while (!ListEmptyAnak(P->lanak)) {
-                address_anak PAnak;
-                delFirstAnak(P->lanak, PAnak);
-                dealokasiAnak(PAnak);
-            }
-            dealokasi(P);
+        } else if (P == L.last) {
+            delLast(L, P);
+        } else {
+            address Prec = findBefore(L, P);
+            delAfter(L, P, Prec);
+        }
+        dealokasi(P);
+    }
+}
+
+void delFirstAnak(listanak &L, address_anak &P) {
+    P = L.first;
+    if (L.first == L.last) {
+        L.first = Nil;
+        L.last = Nil;
+    } else {
+        L.first = L.first->next;
+        L.first->prev = Nil;
+        P->next = Nil;
+    }
+}
+
+void delLastAnak(listanak &L, address_anak &P) {
+    P = L.last;
+    if (L.first == L.last) {
+        L.first = Nil;
+        L.last = Nil;
+    } else {
+        L.last = L.last->prev;
+        L.last->next = Nil;
+        P->prev = Nil;
+    }
+}
+
+void delAfterAnak(listanak &L, address_anak &P, address_anak Prec) {
+    if (Prec != Nil && Prec->next != Nil) {
+        P = Prec->next;
+        if (P == L.last) {
+            delLastAnak(L, P);
+        } else {
+            Prec->next = P->next;
+            P->next->prev = Prec;
+            P->next = Nil;
+            P->prev = Nil;
         }
     }
-    ```
+}
+
+void delPAnak(listanak &L, infotypeanak X) {
+    address_anak P = findElm(L, X);
+    if (P != Nil) {
+        if (P == L.first) {
+            delFirstAnak(L, P);
+        } else if (P == L.last) {
+            delLastAnak(L, P);
+        } else {
+            address_anak Prec = findBeforeAnak(L, X, P);
+            delAfterAnak(L, P, Prec);
+        }
+        dealokasiAnak(P);
+    }
+}
+
+void printInfo(listinduk L) {
+    address P = L.first;
+    while (P != Nil) {
+        cout << "Info Induk (Pegawai): " << P->info << endl;
+        printInfoAnak(P->lanak);
+        P = P->next;
+    }
+}
+
+int nbList(listinduk L) {
+    int count = 0;
+    address P = L.first;
+    while (P != Nil) {
+        count++;
+        P = P->next;
+    }
+    return count;
+}
+
+void printInfoAnak(listanak Lanak) {
+    address_anak P = Lanak.first;
+    while (P != Nil) {
+        cout << "   -> Info Anak: " << P->info << endl;
+        P = P->next;
+    }
+}
+
+int nbListAnak(listanak Lanak) {
+    int count = 0;
+    address_anak P = Lanak.first;
+    while (P != Nil) {
+        count++;
+        P = P->next;
+    }
+    return count;
+}
+
+void delAll(listinduk &L) {
+    address P;
+    while (!ListEmpty(L)) {
+        delFirst(L, P);
+        while (!ListEmptyAnak(P->lanak)) {
+            address_anak PAnak;
+            delFirstAnak(P->lanak, PAnak);
+            dealokasiAnak(PAnak);
+        }
+        dealokasi(P);
+    }
+}
+```
 
 ### 3. main.cpp
 
-    ```C++
-    #include <iostream>
-    #include "mll.h"
+```C++
+#include <iostream>
+#include "mll.h"
 
-    using namespace std;
+using namespace std;
 
-    int main() {
-        listinduk L;
-        CreateList(L);
+int main() {
+    listinduk L;
+    CreateList(L);
 
-        address P1 = alokasi(101);
-        insertFirst(L, P1);
+    address P1 = alokasi(101);
+    insertFirst(L, P1);
 
-        address P2 = alokasi(103);
-        insertLast(L, P2);
+    address P2 = alokasi(103);
+    insertLast(L, P2);
 
-        address P3 = alokasi(102);
-        insertAfter(L, P3, P1);
+    address P3 = alokasi(102);
+    insertAfter(L, P3, P1);
 
-        insertFirstAnak(P1->lanak, alokasiAnak(1));
-        insertLastAnak(P1->lanak, alokasiAnak(3));
-        address_anak A1 = findElm(P1->lanak, 1);
-        insertAfterAnak(P1->lanak, alokasiAnak(2), A1);
+    insertFirstAnak(P1->lanak, alokasiAnak(1));
+    insertLastAnak(P1->lanak, alokasiAnak(3));
+    address_anak A1 = findElm(P1->lanak, 1);
+    insertAfterAnak(P1->lanak, alokasiAnak(2), A1);
 
-        cout << "=== DATA MULTI LINKED LIST ===" << endl;
-        printInfo(L);
-        cout << "Jumlah Induk: " << nbList(L) << endl;
-        cout << "Jumlah Anak Pegawai 101: " << nbListAnak(P1->lanak) << endl;
+    cout << "=== DATA MULTI LINKED LIST ===" << endl;
+    printInfo(L);
+    cout << "Jumlah Induk: " << nbList(L) << endl;
+    cout << "Jumlah Anak Pegawai 101: " << nbListAnak(P1->lanak) << endl;
 
-        delAll(L);
-        return 0;
-    }
+    delAll(L);
+    return 0;
+}
 ```
 ### Output Unguided :
 
