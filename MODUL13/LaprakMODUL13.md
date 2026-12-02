@@ -906,7 +906,7 @@ penjelasan singkat guided 1
 program Multi Linked List dapat digunakan untuk menghubungkan beberapa list anak ke dalam satu list induk. Pada program ini, parent digunakan untuk menyimpan kategori makanan, sedangkan child digunakan untuk menyimpan daftar menu beserta harganya. Program juga menerapkan operasi dasar seperti insert, delete, find, update, dan print sehingga pengelolaan data menjadi lebih terstruktur.
 
 
-    ## Unguided 1
+## Unguided 1
     ### 1. mll.h
 
     ```C++
@@ -991,7 +991,7 @@ program Multi Linked List dapat digunakan untuk menghubungkan beberapa list anak
     #endif
     ```
 
-    ### 2. mll.cpp
+### 2. mll.cpp
 
     ```C++
     #include "mll.h"
@@ -1325,7 +1325,7 @@ program Multi Linked List dapat digunakan untuk menghubungkan beberapa list anak
     }
     ```
 
-    ### 3. main.cpp
+### 3. main.cpp
 
     ```C++
     #include <iostream>
@@ -1368,6 +1368,8 @@ program Multi Linked List dapat digunakan untuk menghubungkan beberapa list anak
 
 penjelasan unguided 
 Kode tersebut merupakan implementasi struktur data Multi Linked List (MLL) C++ yang menghubungkan list induk dan list anak menggunakan konsep Doubly Linked List, yang terbagi menjadi tiga file utama: `mll.h` untuk definisi struktur dan deklarasi fungsi, `mll.cpp` untuk logika operasional (alokasi, insert, delete berantai, dan pencetakan), serta `main.cpp` untuk menjalankan pengujian data, menampilkan hasil, dan membersihkan memori di akhir.
+
+
 
 ## Unguided 2
 ### 1. circularlist.h
