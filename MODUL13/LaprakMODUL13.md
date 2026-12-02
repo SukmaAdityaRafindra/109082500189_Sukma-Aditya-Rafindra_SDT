@@ -1364,8 +1364,7 @@ program Multi Linked List dapat digunakan untuk menghubungkan beberapa list anak
 
 ##### Output 1
 
-![Screenshot Output Unguided 1](https://github.com/SukmaAdityaRafindra/109082500189_Sukma-Aditya-Rafindra_SDT/tree/main/MODUL10/Output)
-
+![Screenshot Output Unguided 1](https://github.com/SukmaAdityaRafindra/109082500189_Sukma-Aditya-Rafindra_SDT/blob/main/MODUL13/Output/Output%20Unguided1.png)
 
 penjelasan unguided 
 Kode tersebut merupakan implementasi struktur data Multi Linked List (MLL) C++ yang menghubungkan list induk dan list anak menggunakan konsep Doubly Linked List, yang terbagi menjadi tiga file utama: `mll.h` untuk definisi struktur dan deklarasi fungsi, `mll.cpp` untuk logika operasional (alokasi, insert, delete berantai, dan pencetakan), serta `main.cpp` untuk menjalankan pengujian data, menampilkan hasil, dan membersihkan memori di akhir.
@@ -1659,8 +1658,8 @@ int main() {
 
 ##### Output 2
 
-![Screenshot Output Unguided 2.1](https://github.com/SukmaAdityaRafindra/109082500189_Sukma-Aditya-Rafindra_SDT/tree/main/MODUL10/Output)
-![Screenshot Output Unguided 2.2](https://github.com/SukmaAdityaRafindra/109082500189_Sukma-Aditya-Rafindra_SDT/tree/main/MODUL10/Output)
+![Screenshot Output Unguided 2.1](https://github.com/SukmaAdityaRafindra/109082500189_Sukma-Aditya-Rafindra_SDT/blob/main/MODUL13/Output/Output%20Unguided2.1.png)
+![Screenshot Output Unguided 2.2](https://github.com/SukmaAdityaRafindra/109082500189_Sukma-Aditya-Rafindra_SDT/blob/main/MODUL13/Output/Output%20Unguided2.2.png)
 
 penjelasan unguided 
 Kode tersebut adalah implementasi Circular Linked List C++ untuk data mahasiswa, yang terdiri dari `circularlist.h` (definisi struktur dan fungsi),`circularlist.cpp` (logika alokasi, insert, delete, search, dan print), serta `main.cpp` (program utama untuk menguji penyisipan dan menampilkan data mahasiswa).
