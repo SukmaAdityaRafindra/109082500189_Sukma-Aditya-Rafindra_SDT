@@ -473,7 +473,7 @@ int main() {
 
 ##### Output 1
 
-![Screenshot Output Unguided ]()
+![Screenshot Output Unguided ](https://github.com/SukmaAdityaRafindra/109082500189_Sukma-Aditya-Rafindra_SDT/blob/main/MODUL14/Output/image.png)
 
 penjelasan unguided 
 Program ini membangun struktur graf tak berarah memakai representasi multi linked list, sehingga tiap simpul (A–H) mengelola list sisi yang saling terhubung dua arah ke simpul tetangganya. Di fungsi main, graf disusun mengikuti ilustrasi modul, daftar ketetanggaannya dicetak, lalu penelusuran dimulai dari A lewat DFS rekursif dan BFS berbasis queue.
